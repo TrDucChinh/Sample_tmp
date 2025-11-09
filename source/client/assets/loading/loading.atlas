@@ -1,0 +1,40 @@
+
+loading.png
+format: RGBA8888
+filter: Nearest,Nearest
+repeat: none
+logo
+  rotate: false
+  xy: 1, 51
+  size: 509, 62
+  orig: 1366, 768
+  offset: 301, 566
+  index: -1
+mute
+  rotate: false
+  xy: 512, 43
+  size: 71, 70
+  orig: 72, 72
+  offset: 1, 1
+  index: -1
+speaker
+  rotate: false
+  xy: 585, 43
+  size: 70, 70
+  orig: 72, 72
+  offset: 1, 1
+  index: -1
+BackgroundTile
+  rotate: false
+  xy: 657, 49
+  size: 64, 64
+  orig: 64, 64
+  offset: 0, 0
+  index: -1
+loading-bomb
+  rotate: false
+  xy: 1, 1
+  size: 48, 48
+  orig: 48, 48
+  offset: 0, 0
+  index: -1

@@ -1,0 +1,164 @@
+package com.mygdx.views;
+
+import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.Input;
+import com.badlogic.gdx.Screen;
+import com.badlogic.gdx.graphics.GL20;
+import com.badlogic.gdx.graphics.g2d.TextureAtlas;
+import com.badlogic.gdx.scenes.scene2d.Actor;
+import com.badlogic.gdx.scenes.scene2d.Stage;
+import com.badlogic.gdx.scenes.scene2d.Touchable;
+import com.badlogic.gdx.scenes.scene2d.ui.ImageButton;
+import com.badlogic.gdx.scenes.scene2d.ui.Skin;
+import com.badlogic.gdx.scenes.scene2d.ui.Table;
+import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener;
+import com.badlogic.gdx.scenes.scene2d.utils.TiledDrawable;
+import com.mygdx.game.BomberMan;
+
+
+public class MenuScreen extends ButtonsCount implements Screen {
+    private BomberMan parent;
+    private Stage stage;
+    private Table table;
+    private Skin skin;
+    private TextureAtlas atlas;
+    private TextureAtlas.AtlasRegion background, title;
+    public MenuScreen(BomberMan parent){
+        super();
+        this.parent = parent;
+        stage = new Stage(BomberMan.gameViewPort);
+        skin = parent.assMan.manager.get("source/client/assets/flat/flat-earth-ui.json");
+        atlas= parent.assMan.manager.get("source/client/assets/loading/loading.atlas");
+        background = atlas.findRegion("BackgroundTile");
+        title = atlas.findRegion("logo");
+    }
+    @Override
+    public void show() {
+        super.pointer = 0;
+        stage.clear();
+        Gdx.input.setInputProcessor(stage);
+        table = new Table();
+        table.setFillParent(true);
+        table.setBackground(new TiledDrawable(background));
+        stage.addActor(table);
+
+        CustomTextButton online = new CustomTextButton("ONLINE", skin, "large", 0, this);
+        CustomTextButton play = new CustomTextButton("PLAY OFFLINE", skin, "large", 1, this);
+        CustomTextButton preferences = new CustomTextButton("PREFERENCES", skin, "large", 2, this);
+        CustomTextButton controls = new CustomTextButton("CONTROLS", skin, "large", 3, this);
+        CustomTextButton exit = new CustomTextButton("EXIT", skin, "large", 4, this);
+
+        nButtons = 5;
+        online.setTouchable(Touchable.disabled);
+        play.setTouchable(Touchable.disabled);
+        exit.setTouchable(Touchable.disabled);
+        preferences.setTouchable(Touchable.disabled);
+        controls.setTouchable(Touchable.disabled);
+
+        ImageButton logo = new ImageButton(new TiledDrawable(title));
+
+        table.add(logo);
+        table.row().pad(50, 0, 0, 0);
+        table.add(online).fillX().uniformX().width(400);
+        table.row().pad(50, 0, 0, 0);
+        table.add(play).fillX().uniformX().width(400);
+        table.row().pad(50, 0, 0, 0);
+        table.add(preferences).fillX().uniformX().width(400);
+        table.row().pad(50, 0, 0, 0);
+        table.add(controls).fillX().uniformX().width(400);
+        table.row().pad(50, 0 , 0, 0);
+        table.add(exit).fillX().uniformX().width(400);
+
+        online.addListener(new ChangeListener() {
+            @Override
+            public void changed(ChangeEvent event, Actor actor) {
+                parent.soundManager.playSound("bombSound.mp3", "menuVol");
+                BomberMan.ONLINE = true;
+                BomberMan.PLAYERS = 0;
+                parent.changeScreen(BomberMan.GAME);
+            }
+        });
+
+        play.addListener(new ChangeListener() {
+            @Override
+            public void changed(ChangeEvent event, Actor actor) {
+                parent.soundManager.playSound("bombSound.mp3", "menuVol");
+                BomberMan.ONLINE = false;
+                parent.changeScreen(BomberMan.GAMERS);
+            }
+        });
+
+        preferences.addListener(new ChangeListener() {
+            @Override
+            public void changed(ChangeEvent event, Actor actor) {
+                parent.soundManager.playSound("bombSound.mp3", "menuVol");
+                parent.changeScreen(BomberMan.PREFERENCES);
+            }
+        });
+
+        controls.addListener(new ChangeListener() {
+            @Override
+            public void changed(ChangeEvent event, Actor actor) {
+                parent.soundManager.playSound("bombSound.mp3", "menuVol");
+                parent.changeScreen(BomberMan.CONTROLS);
+            }
+        });
+
+        exit.addListener(new ChangeListener() {
+            @Override
+            public void changed(ChangeEvent event, Actor actor) {
+                Gdx.app.exit();
+            }
+        });
+
+        // Auto-enter game in online mode without pressing buttons
+        if(BomberMan.ONLINE){
+            parent.changeScreen(BomberMan.GAME);
+        }
+    }
+
+    @Override
+    public void render(float delta) {
+        Gdx.gl.glClearColor(0, 0, 0, 1);
+        Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
+
+
+        if(Gdx.input.isKeyJustPressed(Input.Keys.DOWN) && pressed == -1) {
+            pointer = (pointer + 1) % nButtons;
+            parent.soundManager.playSound("buttonSound.wav", "menuVol");
+        }
+        if(Gdx.input.isKeyJustPressed(Input.Keys.UP) && pressed == -1) {
+            pointer = ((pointer - 1) % nButtons + nButtons) % nButtons;
+            parent.soundManager.playSound("buttonSound.wav", "menuVol");
+        }
+
+        stage.act(Math.min(Gdx.graphics.getDeltaTime(), 1/30f));
+        stage.draw();
+
+    }
+
+    @Override
+    public void resize(int width, int height) {
+    }
+
+    @Override
+    public void pause() {
+
+    }
+
+    @Override
+    public void resume() {
+
+    }
+
+    @Override
+    public void hide() {
+        stage.clear();
+    }
+
+    @Override
+    public void dispose() {
+        stage.dispose();
+        skin.dispose();
+    }
+}

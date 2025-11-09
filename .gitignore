@@ -1,0 +1,31 @@
+# IntelliJ IDE
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# Gradle
+.gradle/
+build/
+out/
+classes/
+
+# Java
+*.class
+*.log
+hs_err_pid*
+replay_pid*
+
+# OS-specific
+.DS_Store
+Thumbs.db
+
+# Temp files
+*.tmp
+*.bak
+*.swp
+
+# Android/Local (common in IntelliJ Java projects)
+local.properties
+
+
